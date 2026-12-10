@@ -7,9 +7,9 @@ Commits reference Decision Log entries by ID (e.g., `[SPEC-REF]: SPEC-X Decision
 
 ## Decision Log
 
-| ID | Requirement | Options Evaluated | Decision | Reasoning | Shapes |
-|----|------------|-------------------|----------|-----------|--------|
-| D-1 | _What triggered this_ | _(a) option, (b) option, (c) option_ | _(b)_ | _Why (b), why not (a)/(c)_ | _File/module/schema shaped_ |
+| ID | Requirement | Options Evaluated | Decision | Reasoning | Shapes | Decided by |
+|----|------------|-------------------|----------|-----------|--------|------------|
+| D-1 | _What triggered this_ | _(a) option, (b) option, (c) option_ | _(b)_ | _Why (b), why not (a)/(c)_ | _File/module/schema shaped_ | _Full name_ |
 
 ### Column Guide
 
@@ -49,17 +49,26 @@ This column maps the Decision to the concrete *konkretes Werk* (OLG Düsseldorf
 Rn. 5 ff.). An empty Shapes column means the decision floats free of the
 output and is legally weak. Fill it even if brief.
 
+**Decided by**: where the decision came from. `Jane Doe, 02-12` for what the
+person typed (quote it in Reasoning); `Jane Doe, picked` for a proposal the
+person picked; `ticket`; `rule: <file or decision ID>` where one of the team's
+rules settles it; `agent` where nobody was asked and no rule settles it. Never
+upgrade one into another: a picked proposal is selection, not creation
+(AG München 142 C 9786/25, Rn. 19). Where team creation is disputed, a court
+wants the authors named and the decisions related to them (LG Köln, 5 Mar 2026,
+14 O 195/24).
+
 ### Examples
 
 ```markdown
 ## Decision Log
 
-| ID | Requirement | Options Evaluated | Decision | Reasoning | Shapes |
-|----|------------|-------------------|----------|-----------|--------|
-| D-1 | §203 requires encrypted client data storage | (a) cloud storage + client-side encryption, (b) database native encryption, (c) separate encrypted file store | (a) storage + CSE | Database native encryption doesn't cover backup snapshots; (c) adds operational complexity without security uplift for our threat model | storage adapter module; blob container naming convention; CSE key handling |
-| D-2 | Design partner feedback: email taxonomy must match attorney mental model (session 2026-03-16) | (a) flat tags, (b) hierarchical categories, (c) intent-based classification | (c) intent-based | Flat tags don't capture urgency dimension; hierarchical requires attorney training; intent-based maps to how the design partner naturally describes incoming mail ("mandate request", "court deadline", "info only") | classifier prompt + output schema; emails container `intent` field enum; inbox filter UI chips |
-| D-3 | Multi-tenant playbook config needs isolation | (a) per-org container, (b) shared container + partition key, (c) per-org database | (b) shared + partition | Consistent with existing document database pattern (matters, tasks, contacts all use shared containers); (a) requires excessive resource overhead per tenant; (c) exceeds database limits at scale | playbooks container schema; partitionKey=organizationId; data-access layer query helpers |
-| D-4 | External KYC service must run without blocking intake (latency: 3-8s) | (a) synchronous in-flow, (b) async fire-and-forget, (c) async with result callback | (c) async + callback | (a) blocks attorney for 8s on every intake; (b) loses result — attorney never sees KYC flag; (c) writes result to task when ready, attorney sees it at review time | intake handler; KYC webhook receiver; tasks container task_type=kyc_review |
+| ID | Requirement | Options Evaluated | Decision | Reasoning | Shapes | Decided by |
+|----|------------|-------------------|----------|-----------|--------|------------|
+| D-1 | §203 requires encrypted client data storage | (a) cloud storage + client-side encryption, (b) database native encryption, (c) separate encrypted file store | (a) storage + CSE | Database native encryption doesn't cover backup snapshots; (c) adds operational complexity without security uplift for our threat model | storage adapter module; blob container naming convention; CSE key handling | Jane Doe, 12-03 |
+| D-2 | Design partner feedback: email taxonomy must match attorney mental model (session 2026-03-16) | (a) flat tags, (b) hierarchical categories, (c) intent-based classification | (c) intent-based | Flat tags don't capture urgency dimension; hierarchical requires attorney training; intent-based maps to how the design partner naturally describes incoming mail ("mandate request", "court deadline", "info only") | classifier prompt + output schema; emails container `intent` field enum; inbox filter UI chips | Jane Doe, 16-03 |
+| D-3 | Multi-tenant playbook config needs isolation | (a) per-org container, (b) shared container + partition key, (c) per-org database | (b) shared + partition | Consistent with existing document database pattern (matters, tasks, contacts all use shared containers); (a) requires excessive resource overhead per tenant; (c) exceeds database limits at scale | playbooks container schema; partitionKey=organizationId; data-access layer query helpers | Jane Doe, picked |
+| D-4 | External KYC service must run without blocking intake (latency: 3-8s) | (a) synchronous in-flow, (b) async fire-and-forget, (c) async with result callback | (c) async + callback | (a) blocks attorney for 8s on every intake; (b) loses result - attorney never sees KYC flag; (c) writes result to task when ready, attorney sees it at review time | intake handler; KYC webhook receiver; tasks container task_type=kyc_review | Jane Doe, 20-03 |
 ```
 
 ### When the Decision Log Carries IP Weight
@@ -80,7 +89,7 @@ The word minimum (30/40) is waived because the spec IS the creative pre-work.
 - **Implementation details** without alternatives (e.g., "used forEach loop")
 - **Framework conventions** (e.g., "used Next.js App Router")
 - **Trivial choices** that wouldn't "reasonably go two or more ways"
-- **Prompts or research queries** — the Decision Log captures what was DECIDED, not what was ASKED. Per AG Munchen Rn. 22, prompts are "Auftrag an einen Designer" — the decisions extracted from research are protectable, not the research instructions themselves.
+- **Prompts or research queries** - the Decision Log captures what was DECIDED, not what was ASKED. Per AG Munchen Rn. 26, a prompt is a commission ("Auftrag an einen menschlichen Entwickler") - the decisions extracted from research are protectable, not the research instructions themselves.
 
 ---
 

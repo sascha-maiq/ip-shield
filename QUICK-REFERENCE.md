@@ -15,7 +15,7 @@
 ## Commit [HUMAN]-Tag: REQUIREMENT → RESEARCH → DECISION
 
 ```
-[HUMAN]: §203 verlangt verschlüsselte Speicherung [REQ].
+[HUMAN]: Erika Musterfrau: §203 verlangt verschlüsselte Speicherung [REQ].
 Evaluiert: Storage+CSE vs DB-native vs separater Store [RES].
 Storage+CSE gewählt — native deckt keine Backups ab [DEC].
 ```

@@ -37,7 +37,7 @@ RED FLAGS (Leistner "Auftrag an einen Designer"):
 - ❌ Generische Anweisungen: "erstelle eine API", "mach es responsive"
 - ❌ Rein funktionale Beschreibung: "die App soll X können"
 - ❌ Standard-Patterns ohne Anpassung: "verwende MVC"
-- ❌ Prompt = Briefing, nicht = Schöpfung (AG München Rn. 22)
+- ❌ Prompt = Briefing, nicht = Schöpfung (AG München Rn. 26)
 
 GREEN FLAGS:
 - ✅ Konkrete Designentscheidungen: "verwende Kölner Phonetik statt Soundex weil..."
@@ -69,7 +69,7 @@ Prüfpunkte:
 RED FLAGS:
 - ❌ Output ist Standard-Framework-Code (jeder würde gleich schreiben)
 - ❌ Menschlicher Input = Problemdefinition, KI = komplette Lösung
-- ❌ "Handwerkliche Korrekturen" statt Gestaltungsentscheidungen (AG München Rn. 24)
+- ❌ "Handwerkliche Tätigkeiten" statt Gestaltungsentscheidungen (AG München Rn. 22, 27)
 
 GREEN FLAGS:
 - ✅ Architektur weicht begründet vom Standard ab

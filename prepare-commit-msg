@@ -33,7 +33,7 @@ cat >> "$COMMIT_MSG_FILE" <<'EOF'
 # Add IP documentation tags below (remove leading "# " to keep).
 # See CLAUDE_MD_IP_SECTION.md for the full format.
 #
-# [HUMAN]: <what you decided, why, and one rejected alternative —
+# [HUMAN]: <Full name>: <what you decided, why, and one rejected alternative -
 #          ≥40 words for HIGH, ≥30 for MEDIUM; waived if [SPEC-REF]
 #          points to a spec with a Decision Log>
 # [AI-ROLE]: <how AI assisted — tool, not creator>
